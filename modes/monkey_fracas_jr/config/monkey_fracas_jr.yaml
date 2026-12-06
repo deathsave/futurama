@@ -24,6 +24,8 @@
 #enemy_pos
 #next_laser_variable
 #mfj_score
+#planet_obstacle_a_pos
+
 
 mode:
     start_events: start_video_mode
@@ -235,14 +237,14 @@ event_player:
     request_laser3{current_player.good_laser3_status=="ready"}: fire_good_laser3
     request_laser_hit{current_player.next_laser_variable=="good_laser4"}: request_laser4
     request_laser4{current_player.good_laser4_status=="ready"}: fire_good_laser4
-    check_hits{current_player.enemy_vert==current_player.good_laser1_vert}: verify_laser1_hit
-    verify_laser1_hit{current_player.enemy_horiz==current_player.good_laser1_pos}: enemy_hit
-    check_hits{current_player.enemy_vert==current_player.good_laser2_vert}: verify_laser2_hit
-    verify_laser2_hit{current_player.enemy_horiz==current_player.good_laser2_pos}: enemy_hit
-    check_hits{current_player.enemy_vert==current_player.good_laser3_vert}: verify_laser3_hit
-    verify_laser3_hit{current_player.enemy_horiz==current_player.good_laser3_pos}: enemy_hit
-    check_hits{current_player.enemy_vert==current_player.good_laser4_vert}: verify_laser4_hit
-    verify_laser4_hit{current_player.enemy_horiz==current_player.good_laser4_pos}: enemy_hit
+#    check_hits{current_player.enemy_vert==current_player.good_laser1_vert}: verify_laser1_hit
+#    verify_laser1_hit{current_player.enemy_horiz==current_player.good_laser1_pos}: enemy_hit
+#    check_hits{current_player.enemy_vert==current_player.good_laser2_vert}: verify_laser2_hit
+#    verify_laser2_hit{current_player.enemy_horiz==current_player.good_laser2_pos}: enemy_hit
+#    check_hits{current_player.enemy_vert==current_player.good_laser3_vert}: verify_laser3_hit
+#    verify_laser3_hit{current_player.enemy_horiz==current_player.good_laser3_pos}: enemy_hit
+#    check_hits{current_player.enemy_vert==current_player.good_laser4_vert}: verify_laser4_hit
+#    verify_laser4_hit{current_player.enemy_horiz==current_player.good_laser4_pos}: enemy_hit
     check_impacts_a{current_player.ship_vert_moving==a or current_player.ship_vert_current==a}:
         - impact_a
         - start_bad_game_over
@@ -264,7 +266,94 @@ event_player:
     check_impacts_g{current_player.ship_vert_moving==g or current_player.ship_vert_current==g}:
         - impact_g
         - start_bad_game_over
-
+    player_good_laser1_pos{change==True}: check_laser1_hits
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_a_pos}:
+        - planet_obstacle_a_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_b_pos}:
+        - planet_obstacle_b_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_c_pos}:
+        - planet_obstacle_c_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_d_pos}:
+        - planet_obstacle_d_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_e_pos}:
+        - planet_obstacle_e_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_f_pos}:
+        - planet_obstacle_f_shot
+        - good_laser1_hit
+    check_laser1_hits{current_player.good_laser1_pos==current_player.planet_obstacle_g_pos}:
+        - planet_obstacle_g_shot
+        - good_laser1_hit
+    player_good_laser2_pos{change==True}: check_laser2_hits
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_a_pos}:
+        - planet_obstacle_a_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_b_pos}:
+        - planet_obstacle_b_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_c_pos}:
+        - planet_obstacle_c_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_d_pos}:
+        - planet_obstacle_d_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_e_pos}:
+        - planet_obstacle_e_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_f_pos}:
+        - planet_obstacle_f_shot
+        - good_laser2_hit
+    check_laser2_hits{current_player.good_laser2_pos==current_player.planet_obstacle_g_pos}:
+        - planet_obstacle_g_shot
+        - good_laser2_hit
+    player_good_laser3_pos{change==True}: check_laser3_hits
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_a_pos}:
+        - planet_obstacle_a_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_b_pos}:
+        - planet_obstacle_b_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_c_pos}:
+        - planet_obstacle_c_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_d_pos}:
+        - planet_obstacle_d_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_e_pos}:
+        - planet_obstacle_e_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_f_pos}:
+        - planet_obstacle_f_shot
+        - good_laser3_hit
+    check_laser3_hits{current_player.good_laser3_pos==current_player.planet_obstacle_g_pos}:
+        - planet_obstacle_g_shot
+        - good_laser3_hit
+    player_good_laser4_pos{change==True}: check_laser4_hits
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_a_pos}:
+        - planet_obstacle_a_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_b_pos}:
+        - planet_obstacle_b_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_c_pos}:
+        - planet_obstacle_c_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_d_pos}:
+        - planet_obstacle_d_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_e_pos}:
+        - planet_obstacle_e_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_f_pos}:
+        - planet_obstacle_f_shot
+        - good_laser4_hit
+    check_laser4_hits{current_player.good_laser4_pos==current_player.planet_obstacle_g_pos}:
+        - planet_obstacle_g_shot
+        - good_laser4_hit
 
 
 shots:
@@ -275,6 +364,7 @@ shots:
         switches: s_left_flipper
     ship_down:
         switches: s_mag_button
+
 
 
 sound_player:
@@ -320,36 +410,43 @@ show_player:
             loops: 0
             show_tokens:
                 laservert: laser1_a
+                impactvert: a
     fire_good_laser1{current_player.ship_vert_moving=="b"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_b
+                impactvert: b
     fire_good_laser1{current_player.ship_vert_moving=="c"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_c
+                impactvert: c
     fire_good_laser1{current_player.ship_vert_moving=="d"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_d
+                impactvert: d
     fire_good_laser1{current_player.ship_vert_moving=="e"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_e
+                impactvert: e
     fire_good_laser1{current_player.ship_vert_moving=="f"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_f
+                impactvert: f
     fire_good_laser1{current_player.ship_vert_moving=="g"}:
         good_laser1_show:
             loops: 0
             show_tokens:
                 laservert: laser1_g
+                impactvert: g
     fire_good_laser2{current_player.ship_vert_moving=="a"}:
         good_laser2_show:
             loops: 0
@@ -481,7 +578,48 @@ show_player:
     start_good_game_over:
         good_game_over_show:
             loops: 0
-
+    planet_obstacle_a_appears:
+        planet_obstacle_a_show:
+            loops: 0
+    planet_obstacle_a_shot:
+        planet_obstacle_a_show:
+            action: stop
+    planet_obstacle_b_appears:
+        planet_obstacle_b_show:
+            loops: 0
+    planet_obstacle_b_shot:
+        planet_obstacle_b_show:
+            action: stop
+    planet_obstacle_c_appears:
+        planet_obstacle_c_show:
+            loops: 0
+    planet_obstacle_c_shot:
+        planet_obstacle_c_show:
+            action: stop
+    planet_obstacle_d_appears:
+        planet_obstacle_d_show:
+            loops: 0
+    planet_obstacle_d_shot:
+        planet_obstacle_d_show:
+            action: stop
+    planet_obstacle_e_appears:
+        planet_obstacle_e_show:
+            loops: 0
+    planet_obstacle_e_shot:
+        planet_obstacle_e_show:
+            action: stop
+    planet_obstacle_f_appears:
+        planet_obstacle_f_show:
+            loops: 0
+    planet_obstacle_f_shot:
+        planet_obstacle_f_show:
+            action: stop
+    planet_obstacle_g_appears:
+        planet_obstacle_g_show:
+            loops: 0
+    planet_obstacle_g_shot:
+        planet_obstacle_g_show:
+            action: stop
 
 slides:
     monkey_fracas_jr_slide:
@@ -912,7 +1050,7 @@ widgets:
           image: orange_laser1
       #    x: need to figure out what column 20 is in x
       #    y: need to figure out the x is for row c
-      #    animations: (need to get x value for attack objects end point)
+      #    animations: (need to get x value for attack objects end postr)
     mfj_score_widget:
         - type: text
           text: (player|mfj_score)
@@ -937,6 +1075,828 @@ widgets:
                     relative: True
                     duration: 2100ms
                     #15-18 steps to impact to impact
+    planet_obstacle_a:
+        - type: image
+          image: planet_obstacle_a
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_a:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_a_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_a_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_b:
+        - type: image
+          image: planet_obstacle_b
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_b:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_b_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_b_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_c:
+        - type: image
+          image: planet_obstacle_c
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_c:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_c_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_c_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_d:
+        - type: image
+          image: planet_obstacle_d
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_d:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_d_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_d_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_e:
+        - type: image
+          image: planet_obstacle_e
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_e:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_e_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_e_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_f:
+        - type: image
+          image: planet_obstacle_f
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_f:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_f_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_f_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+    planet_obstacle_g:
+        - type: image
+          image: planet_obstacle_g
+          z: 7
+          x: 300
+          anchor_x: left
+          animations:
+              load_planet_obstacle_g:
+                  - property: x
+                    value: -300
+                    relative: True
+                    duration: 400ms
+              planet_obstacle_g_20:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_19:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_18:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_17:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_16:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_15:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_14:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_13:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_12:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_11:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_10:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_9:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_8:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_7:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_6:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_5:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_4:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_3:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_2:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_1:
+                  - property: x
+                    value: -100
+                    relative: True
+                    duration: 150ms
+              planet_obstacle_g_0:
+                  - property: x
+                    value: -500
+                    relative: True
+                    duration: 400ms
+
+
+
 
 widget_player:
 #laser_charge is the meter that shows how many "shots" of the laser
@@ -1068,119 +2028,225 @@ variable_player:
     enemy_hit:
         mfj_score: 50
 #events for setting enemy variables
-    set_enemy_pos_a:
-        enemy_pos:
+#    set_enemy_pos_a:
+#        enemy_pos:
+#            action: set
+#            string: a
+#    set_enemy_pos_b:
+#        enemy_pos:
+#            action: set
+#            string: b
+#    set_enemy_pos_c:
+#        enemy_pos:
+#            action: set
+#            string: c
+#    set_enemy_pos_d:
+#        enemy_pos:
+#            action: set
+#            string: d
+#    set_enemy_pos_e:
+#        enemy_pos:
+#            action: set
+#            string: e
+#    set_enemy_pos_f:
+#        enemy_pos:
+#            action: set
+#            string: f
+#    set_enemy_pos_g:
+#        enemy_pos:
+#            action: set
+#            string: g
+#    set_enemy_horiz_22:
+#        enemy_horiz:
+#            action: set
+#            string: "22"
+#    set_enemy_horiz_21:
+#        enemy_horiz:
+#            action: set
+#            string: "21"
+#    set_enemy_horiz_20:
+#        enemy_horiz:
+#            action: set
+#            string: "20"
+#    set_enemy_horiz_19:
+#        enemy_horiz:
+#            action: set
+#            string: "19"
+#    set_enemy_horiz_18:
+#        enemy_horiz:
+#            action: set
+#            string: "18"
+#    set_enemy_horiz_17:
+#        enemy_horiz:
+#            action: set
+#            string: "17"
+#    set_enemy_horiz_16:
+#        enemy_horiz:
+#            action: set
+#            string: "16"
+#    set_enemy_horiz_15:
+#        enemy_horiz:
+#            action: set
+#            string: "15"
+#    set_enemy_horiz_14:
+#        enemy_horiz:
+#            action: set
+#            string: "14"
+#    set_enemy_horiz_13:
+#        enemy_horiz:
+#            action: set
+#            string: "13"
+#    set_enemy_horiz_12:
+#        enemy_horiz:
+#            action: set
+#            string: "12"
+#    set_enemy_horiz_11:
+#        enemy_horiz:
+#            action: set
+#            string: "11"
+#    set_enemy_horiz_10:
+#        enemy_horiz:
+#            action: set
+#            string: "10"
+#    set_enemy_horiz_9:
+#        enemy_horiz:
+#            action: set
+#            string: "9"
+#    set_enemy_horiz_8:
+#        enemy_horiz:
+#            action: set
+#            string: "8"
+#    set_enemy_horiz_7:
+#        enemy_horiz:
+#            action: set
+#            string: "7"
+#    set_enemy_horiz_6:
+#        enemy_horiz:
+#            action: set
+#            string: "6"
+#    set_enemy_horiz_5:
+#        enemy_horiz:
+#            action: set
+#            string: "5"
+#    set_enemy_horiz_4:
+#        enemy_horiz:
+#            action: set
+#            string: "4"
+#    set_enemy_horiz_3:
+#        enemy_horiz:
+#            action: set
+#            string: "3"
+#    set_enemy_horiz_2:
+#        enemy_horiz:
+#            action: set
+#            string: "2"
+#    set_enemy_horiz_1:
+#        enemy_horiz:
+#            action: set
+#            string: "1"
+
+    planet_obstacle_a_20:
+        planet_obstacle_a_pos:
             action: set
-            string: a
-    set_enemy_pos_b:
-        enemy_pos:
+            string: a_20
+    planet_obstacle_a_19:
+        planet_obstacle_a_pos:
             action: set
-            string: b
-    set_enemy_pos_c:
-        enemy_pos:
+            string: a_19
+    planet_obstacle_a_18:
+        planet_obstacle_a_pos:
             action: set
-            string: c
-    set_enemy_pos_d:
-        enemy_pos:
+            string: a_18
+    planet_obstacle_a_17:
+        planet_obstacle_a_pos:
             action: set
-            string: d
-    set_enemy_pos_e:
-        enemy_pos:
+            string: a_17
+    planet_obstacle_a_16:
+        planet_obstacle_a_pos:
             action: set
-            string: e
-    set_enemy_pos_f:
-        enemy_pos:
+            string: a_16
+    planet_obstacle_a_15:
+        planet_obstacle_a_pos:
             action: set
-            string: f
-    set_enemy_pos_g:
-        enemy_pos:
+            string: a_15
+    planet_obstacle_a_14:
+        planet_obstacle_a_pos:
             action: set
-            string: g
-    set_enemy_horiz_22:
-        enemy_horiz:
+            string: a_14
+    planet_obstacle_a_13:
+        planet_obstacle_a_pos:
             action: set
-            string: "22"
-    set_enemy_horiz_21:
-        enemy_horiz:
+            string: a_13
+    planet_obstacle_a_12:
+        planet_obstacle_a_pos:
             action: set
-            string: "21"
-    set_enemy_horiz_20:
-        enemy_horiz:
+            string: a_12
+    planet_obstacle_a_11:
+        planet_obstacle_a_pos:
             action: set
-            string: "20"
-    set_enemy_horiz_19:
-        enemy_horiz:
+            string: a_11
+    planet_obstacle_a_10:
+        planet_obstacle_a_pos:
             action: set
-            string: "19"
-    set_enemy_horiz_18:
-        enemy_horiz:
+            string: a_10
+    planet_obstacle_a_9:
+        planet_obstacle_a_pos:
             action: set
-            string: "18"
-    set_enemy_horiz_17:
-        enemy_horiz:
+            string: a_9
+    planet_obstacle_a_8:
+        planet_obstacle_a_pos:
             action: set
-            string: "17"
-    set_enemy_horiz_16:
-        enemy_horiz:
+            string: a_8
+    planet_obstacle_a_7:
+        planet_obstacle_a_pos:
             action: set
-            string: "16"
-    set_enemy_horiz_15:
-        enemy_horiz:
+            string: a_7
+    planet_obstacle_a_6:
+        planet_obstacle_a_pos:
             action: set
-            string: "15"
-    set_enemy_horiz_14:
-        enemy_horiz:
+            string: a_6
+    planet_obstacle_a_5:
+        planet_obstacle_a_pos:
             action: set
-            string: "14"
-    set_enemy_horiz_13:
-        enemy_horiz:
+            string: a_5
+    planet_obstacle_a_4:
+        planet_obstacle_a_pos:
             action: set
-            string: "13"
-    set_enemy_horiz_12:
-        enemy_horiz:
+            string: a_4
+    planet_obstacle_a_3:
+        planet_obstacle_a_pos:
             action: set
-            string: "12"
-    set_enemy_horiz_11:
-        enemy_horiz:
+            string: a_3
+    planet_obstacle_a_2:
+        planet_obstacle_a_pos:
             action: set
-            string: "11"
-    set_enemy_horiz_10:
-        enemy_horiz:
+            string: a_2
+    planet_obstacle_a_1:
+        planet_obstacle_a_pos:
             action: set
-            string: "10"
-    set_enemy_horiz_9:
-        enemy_horiz:
+            string: a_1
+    planet_obstacle_a_0:
+        planet_obstacle_a_pos:
             action: set
-            string: "9"
-    set_enemy_horiz_8:
-        enemy_horiz:
-            action: set
-            string: "8"
-    set_enemy_horiz_7:
-        enemy_horiz:
-            action: set
-            string: "7"
-    set_enemy_horiz_6:
-        enemy_horiz:
-            action: set
-            string: "6"
-    set_enemy_horiz_5:
-        enemy_horiz:
-            action: set
-            string: "5"
-    set_enemy_horiz_4:
-        enemy_horiz:
-            action: set
-            string: "4"
-    set_enemy_horiz_3:
-        enemy_horiz:
-            action: set
-            string: "3"
-    set_enemy_horiz_2:
-        enemy_horiz:
-            action: set
-            string: "2"
-    set_enemy_horiz_1:
-        enemy_horiz:
-            action: set
-            string: "1"
+            string: a_0
+    planet_obstacle_a_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_b_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_c_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_d_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_e_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_f_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1
+    planet_obstacle_g_shot:
+        mfj_score: 1000 * current_player.total_laser_hits
+        total_laser_hits: 1

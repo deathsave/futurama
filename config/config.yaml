@@ -1180,6 +1180,30 @@ player_vars:
         initial_value: "good_laser1"
     mfj_score:
         initial_value: 0
+    planet_obstacle_a_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_b_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_c_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_d_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_e_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_f_pos:
+        value_type: str
+        initial_value: "0"
+    planet_obstacle_g_pos:
+        value_type: str
+        initial_value: "0"
+    total_laser_hits:
+        initial_value: 0
+
 
 modes:
     - service

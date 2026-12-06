@@ -1,0 +1,76 @@
+#show_version=6
+##! show: planet_obstacle_b_show
+
+#what this show needs to do:
+#1 place the widget on the screen
+#2 animate the widget 1 position every 100ms
+# while also updating obstacle1_position every time it moves
+# and checking for hits against it from the players laser
+# when the planet widget reaches the position of the ship, it needs to do hit
+#checks against the ship's positions for 3 "frames"
+
+#the show will end if the planet is hit by the player's laser
+#if the planet collides with the player's ship,
+#or otherwise, after the obstacle has moved all the way to the left and off-screen
+
+#this obstacles flies in a straight line along vert d
+    - time: "+10ms"
+      widgets:
+          planet_obstacle_b:
+              action: add
+              slide: monkey_fracas_jr_slide
+      events: load_planet_obstacle_b
+    - time: +450ms
+      events: planet_obstacle_b_20
+    - time: +150ms
+      events: planet_obstacle_b_19
+    - time: +150ms
+      events: planet_obstacle_b_18
+    - time: +150ms
+      events: planet_obstacle_b_17
+    - time: +150ms
+      events: planet_obstacle_b_16
+    - time: +150ms
+      events: planet_obstacle_b_15
+    - time: +150ms
+      events: planet_obstacle_b_14
+    - time: +150ms
+      events: planet_obstacle_b_13
+    - time: +150ms
+      events: planet_obstacle_b_12
+    - time: +150ms
+      events: planet_obstacle_b_11
+    - time: +150ms
+      events: planet_obstacle_b_10
+    - time: +150ms
+      events: planet_obstacle_b_9
+    - time: +150ms
+      events: planet_obstacle_b_8
+    - time: +150ms
+      events: planet_obstacle_b_7
+    - time: +150ms
+      events: planet_obstacle_b_6
+    - time: +150ms
+      events: planet_obstacle_b_5
+    - time: +150ms
+      events: planet_obstacle_b_4
+    - time: +150ms
+      events:
+          - planet_obstacle_b_3
+          - check_impacts_b
+    - time: +150ms
+      events:
+          - planet_obstacle_b_2
+          - check_impacts_b
+    - time: +150ms
+      events:
+          - planet_obstacle_b_1
+          - check_impacts_b
+    - time: +150ms
+      events:
+          - planet_obstacle_b_0
+          - check_impacts_b
+    - time: +450ms
+      widgets:
+          planet_obstacle_b:
+              action: remove

@@ -9,92 +9,82 @@
       variables:
           good_laser1_pos:
               action: set
-              string: "5"
+              string: (impactvert)_"5"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "6"
+              string: (impactvert)_"6"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "7"
+              string: (impactvert)_"7"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "8"
+              string: (impactvert)_"8"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "9"
+              string: (impactvert)_"9"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "10"
+              string: (impactvert)_"10"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "11"
+              string: (impactvert)_"11"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "12"
+              string: (impactvert)_"12"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "13"
+              string: (impactvert)_"13"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "14"
+              string: (impactvert)_"14"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "15"
+              string: (impactvert)_"15"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "16"
+              string: (impactvert)_"16"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "17"
+              string: (impactvert)_"17"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "18"
+              string: (impactvert)_"18"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "19"
+              string: (impactvert)_"19"
     - time: "+100ms"
       variables:
           good_laser1_pos:
               action: set
-              string: "20"
-    - time: "+100ms"
-      variables:
-          good_laser1_pos:
-              action: set
-              string: "21"
-    - time: "+100ms"
-      variables:
-          good_laser1_pos:
-              action: set
-              string: "22"
+              string: (impactvert)_"20"
     - time: "+100ms"
       widgets:
           good_laser1_widget:

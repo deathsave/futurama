@@ -1,10 +1,68 @@
 #show_version=6
 ##! show: planet_obstacle1_show
 
+#what this show needs to do:
+#1 place the widget on the screen
+#2 animate the widget 1 position every 100ms
+# while also updating obstacle1_position every time it moves
+# and checking for hits against it from the players laser
+# when the planet widget reaches the position of the ship, it needs to do hit
+#checks against the ship's positions for 3 "frames"
+
+#the show will end if the planet is hit by the player's laser
+#if the planet collides with the player's ship,
+#or otherwise, after the obstacle has moved all the way to the left and off-screen
+
+#this obstacles flies in a straight line along vert d
     - time: "+0s"
       widgets:
           planet_obstacle1:
               action: add
               slide: monkey_fracas_jr_slide
-    - time: "+10s"
-      events: how_does_it_look
+      events:
+          - planet_obstacle1_22
+          - planet_obstacle1_21
+    - time: +100ms
+      events: planet_obstacle1_20
+    - time: +100ms
+      events: planet_obstacle1_19
+    - time: +100ms
+      events: planet_obstacle1_18
+    - time: +100ms
+      events: planet_obstacle1_17
+    - time: +100ms
+      events: planet_obstacle1_16
+    - time: +100ms
+      events: planet_obstacle1_15
+    - time: +100ms
+      events: planet_obstacle1_14
+    - time: +100ms
+      events: planet_obstacle1_13
+    - time: +100ms
+      events: planet_obstacle1_12
+    - time: +100ms
+      events: planet_obstacle1_11
+    - time: +100ms
+      events: planet_obstacle1_10
+    - time: +100ms
+      events: planet_obstacle1_9
+    - time: +100ms
+      events: planet_obstacle1_8
+    - time: +100ms
+      events: planet_obstacle1_7
+    - time: +100ms
+      events: planet_obstacle1_6
+    - time: +100ms
+      events: planet_obstacle1_5
+    - time: +100ms
+      events: planet_obstacle1_4
+    - time: +100ms
+      events: planet_obstacle1_3
+    - time: +100ms
+      events: planet_obstacle1_2
+    - time: +100ms
+      events: planet_obstacle1_1
+    - time: +100ms
+      widgets:
+          planet_obstacle1:
+              action: remove 
