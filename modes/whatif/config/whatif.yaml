@@ -22,9 +22,9 @@ random_event_player:
     whatif_shot_hit:
         events:
             - whatif_1_dark_matter
-            - whatif_5_slurm_caps #award using show
-            - whatif_3_slurm_caps #award using show
-            - whatif_1_slurm_cap #award using show
+            - whatif_5_slurm_caps
+            - whatif_3_slurm_caps
+            - whatif_1_slurm_cap
             - whatif_PF_multiplier #award with event_player
             - whatif_5_amy_xp
             - whatif_5_zoidberg_xp
@@ -34,19 +34,32 @@ random_event_player:
             - whatif_5_fry_xp
             - whatif_5_bender_xp
             - whatif_5_leela_xp
-            - whatif_full_tank
-            #- whatif_crew_multiplier
-            #- whatif_69_points
+            - whatif_full_tank #doesn't seem to work yet
+            - whatif_crew_multiplier
+            #- whatif_777_points
             #- whatif_1000_points
-            #- whatif_10k_points
+            - whatif_10k_points
+            - whatif_monkey_fracas_jr #video mode, started by whatif_monkey_fracas_jr_show
             #- whatif_50k_points
             - whatif_suicide_booth #award with event_player
             #- whatif_zoidberg_ball_save #award with event_player
             #- whatif_15s_ball_save #award with event_player
-            - whatif_extra_ball
+            - whatif_extra_ball #doesn't seem to work yet
             #- whatif_1x_bonus_multiplier
             #- whatif_2x_bonus_multiplier
             #- whatif_3x_bonus_multiplier
+            #- whatif_1_loop_multiplier
+            #- whatif_3_loop_multiplier
+            #- whatif_5_loop_multiplier
+            #- whatif_1_ramp_multiplier
+            #- whatif_3_ramp_multiplier
+            #- whatif_5_ramp_multiplier
+
+
+event_player:
+#the ball stays held in the VUK until the video mode is over, because
+#whatif_show_over is what releases it and ends this mode
+    mode_monkey_fracas_jr_stopped: whatif_show_over
 
 show_player:
     mode_whatif_started:
@@ -119,6 +132,19 @@ show_player:
         whatif_full_tank_show:
             loops: 0
             events_when_stopped: whatif_show_over
+    whatif_crew_multiplier:
+        whatif_crew_multiplier_show:
+            loops: 0
+            events_when_stopped: whatif_show_over
+    whatif_10k_points:
+        whatif_10k_points_show:
+            loops: 0
+            events_when_stopped: whatif_show_over
+#no whatif_show_over here, event_player posts it when the video mode is over
+    whatif_monkey_fracas_jr:
+        whatif_monkey_fracas_jr_show:
+            loops: 0
+
 
 
 slides:
@@ -192,7 +218,7 @@ slides:
               z: 1
             - type: text
               font_size: 80
-              text: "AWARD: ADVANCE PLAYFIELD MULTIPLIER"
+              text: "AWARD: +1 PLAYFIELD MULTIPLIER"
               z: 2
               y: bottom+70
               x: center
@@ -426,6 +452,58 @@ slides:
               x: center
               anchor_y: bottom
               color: white
+    whatif_crew_multiplier_slide:
+        widgets:
+            - type: video
+              video: whatif_turbocharged_compressor_clip
+            - type: rectangle
+              width: 1920
+              height: 216
+              y: 0
+              anchor_y: bottom
+              color: black
+              z: 1
+            - type: text
+              font_size: 80
+              text: "AWARD: +1 CREW MULTIPLIER"
+              z: 2
+              y: bottom+70
+              x: center
+              anchor_y: bottom
+              color: white
+    whatif_10k_points_slide:
+        widgets:
+            - type: video
+              video: whatif_pimparoo_clip
+            - type: rectangle
+              width: 1920
+              height: 216
+              y: 0
+              anchor_y: bottom
+              color: black
+              z: 1
+            - type: text
+              font_size: 80
+              text: "AWARD: 10,000 points"
+              z: 2
+              y: bottom+70
+              x: center
+              anchor_y: bottom
+              color: white
+    whatif_monkey_fracas_jr_slide:
+        widgets:
+            - type: rectangle
+              width: 1920
+              height: 1080
+              color: black
+            - type: text
+              font_size: 80
+              text: "AWARD: MONKEY FRACAS JR."
+              z: 2
+              y: bottom+70
+              x: center
+              anchor_y: bottom
+              color: white
 
 shows:
     whatif_1_dark_matter_show:
@@ -442,16 +520,6 @@ shows:
           slides:
               whatif_5_slurm_caps_slide:
                   target: display1
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
     whatif_3_slurm_caps_show:
         - duration: 12s
           sounds:
@@ -459,12 +527,6 @@ shows:
           slides:
               whatif_3_slurm_caps_slide:
                   target: display1
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
-        - duration: 200ms
-          events: slurm_caps_hit
     whatif_1_slurm_cap_show:
         - duration: 8s
           sounds:
@@ -472,8 +534,6 @@ shows:
           slides:
               whatif_1_slurm_cap_slide:
                   target: display1
-        - duration: 200ms
-          events: slurm_caps_hit
     whatif_5_bender_xp_show:
         - duration: 9500ms
           sounds:
@@ -559,3 +619,26 @@ shows:
           slides:
               whatif_full_tank_slide:
                   target: display1
+    whatif_crew_multiplier_show:
+        - duration: 9s
+          sounds:
+              blank_voice_track: play
+          slides:
+              whatif_crew_multiplier_slide:
+                  target: display1
+    whatif_10k_points_show:
+        - duration: 9s
+          sounds:
+              blank_voice_track: play
+          slides:
+              whatif_10k_points_slide:
+                  target: display1
+    whatif_monkey_fracas_jr_show:
+        - duration: 5s
+          sounds:
+              blank_voice_track: play
+          slides:
+              whatif_monkey_fracas_jr_slide:
+                  target: display1
+        - duration: 1s
+          events: start_video_mode

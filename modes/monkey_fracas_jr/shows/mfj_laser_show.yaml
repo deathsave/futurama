@@ -1,0 +1,13 @@
+#show_version=6
+##! show: mfj_laser_show
+
+#draws one laser. code/monkey_fracas_jr.py plays this show when the player fires
+#and stops it (which removes the laser) when it hits a planet or leaves the screen
+    - time: 0
+      duration: -1
+      widgets:
+          mfj_laser:
+              action: add
+              slide: monkey_fracas_jr_slide
+              widget_settings:
+                  y: (y)

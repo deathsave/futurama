@@ -814,19 +814,21 @@ show_player:
             priority: 500
             speed: 2
 
-
-
-
+#nothing the player can fire should ever be live in attract mode, so all of the
+#autofire coils and flippers have mode_attract_started in their disable_events
 autofire_coils:
     ac_slingshot_left:
         coil: c_sling_left
         switch: s_left_sling
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
     ac_slingshot_right:
         coil: c_sling_right
         switch: s_right_sling
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
     ac_pop_bumper:
         coil: c_pop_bumper
         switch: s_pop_bumper
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
 
 playfields:
     playfield:
@@ -839,18 +841,18 @@ flippers:
         hold_coil: c_flipper_left_hold
         activation_switch: s_left_flipper
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
     right_flipper:
         main_coil: c_flipper_right_main
         hold_coil: c_flipper_right_hold
         activation_switch: s_right_flipper
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
     hypnotoad_magnet_flipper:
         main_coil: c_magnet
         activation_switch: s_mag_button
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
 
 kivy_config:
     kivy:
@@ -965,7 +967,6 @@ machine_vars:
     level_10_xp:
         initial_value: 2000
 
-
 player_vars:
     custom_drain_sound_pool:
         value_type: str
@@ -1029,6 +1030,8 @@ player_vars:
     crew_multiplier:
         initial_value: 1
     loop_multiplier:
+        initial_value: 1
+    ramp_multiplier:
         initial_value: 1
     zapp_multiplier:
         initial_value: 1
@@ -1105,86 +1108,10 @@ player_vars:
     mode_counter_value1:
         initial_value: 1
 #monkey fracas jr variables
-    ship_vert_current:
-        value_type: str
-        initial_value: "d"
-    ship_vert_moving:
-        value_type: str
-        initial_value: "d"
-    good_laser1_vert:
-        value_type: str
-        initial_value: "waiting"
-    good_laser1_pos:
-        value_type: str
-        initial_value: "d0"
-    good_laser1_status:
-        value_type: str
-        initial_value: "ready"
-    good_laser2_vert:
-        value_type: str
-        initial_value: "waiting"
-    good_laser2_pos:
-        value_type: str
-        initial_value: "d0"
-    good_laser2_status:
-        value_type: str
-        initial_value: "ready"
-    good_laser3_vert:
-        value_type: str
-        initial_value: "waiting"
-    good_laser3_pos:
-        value_type: str
-        initial_value: "d0"
-    good_laser3_status:
-        value_type: str
-        initial_value: "ready"
-    good_laser4_vert:
-        value_type: str
-        initial_value: "waiting"
-    good_laser4_pos:
-        value_type: str
-        initial_value: "d0"
-    good_laser4_status:
-        value_type: str
-        initial_value: "ready"
-    bad_laser1:
-        value_type: str
-        initial_value: "d22"
-    bad_laser2:
-        value_type: str
-        initial_value: "d22"
-    bad_laser3:
-        value_type: str
-        initial_value: "d22"
-    enemy_vert:
-        value_type: str
-        initial_value: "d"
-    enemy_horiz:
-        value_type: str
-        initial_value: "22"
-    enemy_horiz2:
-        value_type: str
-        initial_value: "22"
-    enemy_horiz3:
-        value_type: str
-        initial_value: "22"
-    enemy_pos:
-        value_type: str
-        initial_value: "d"
-    enemy_pos_2:
-        value_type: str
-        initial_value: "h"
-    enemy_pos_3:
-        value_type: str
-        initial_value: "h"
-    next_laser_variable:
-        value_type: str
-        initial_value: "good_laser1"
     mfj_score:
         initial_value: 0
-
-
-
+    total_laser_hits:
+        initial_value: 0
 
 
 modes:
@@ -1196,7 +1123,7 @@ modes:
     - delivery_manager
     - crew_manager
     - crew_status
-    - whatif 
+    - whatif
     - moon_delivery
     - cryolab_delivery
     - robot_homeworld_delivery
@@ -1358,9 +1285,12 @@ slides:
               image: player_and_ball_overlay
               z: 5
               x: center-190
-            - type: image
-              image: base_background1
-              z: 1
+#            - type: video
+#              video: HQ_exterior
+#              z: 1
+#doesn't work, will have to figure out another way to call the video pool
+#"HE_exterior"
+
     moon_delivery_slide:
         widgets:
             - type: text
@@ -2381,6 +2311,15 @@ sounds:
     no_sound:
         track: sfx
 
+video_pools:
+    HQ_exterior:
+        type: random_force_all
+        videos:
+            - PEHQ_pan1
+            - PEHQ_pan2
+            - PEHQ_pan3
+            - PEHQ_pan4
+            - PEHQ_pan5
 image_pools:
     HQ_interior:
         type: random_force_all
@@ -2612,6 +2551,7 @@ sound_pools:
             - professor_preposterous_twaddlecock
             - professor_im_trying_run_business
             - professor_red_tape_and_regulations
+            - professor_examine_your_brain
     bender_topper_sounds:
         type: random_force_all
         track: voice
@@ -2620,6 +2560,8 @@ sound_pools:
             - bender_let_us_match_wits
             - boo_its_just_bender
             - bender_evil_laugh1
+#if you drain the ball in roswell_delivery, one of these sounds will play
+#instead of the default drain sounds
     roswell_ball_drain_sounds:
         type: random_force_all
         track: voice
