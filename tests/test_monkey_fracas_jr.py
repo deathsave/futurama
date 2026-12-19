@@ -188,15 +188,20 @@ class TestMonkeyFracasJr(FullMachineTestCase):
     def test_full_wave_survived_then_score_resets(self):
         self._start_video_mode(stop_wave=False)
         self.mock_event("start_good_game_over")
-        # shoot the first planet in row a, then stay there while the rest of
-        # the wave goes by in the other rows
-        self._move_to("a", 1.4)
+        for row in ROW_ORDER:
+            self.mock_event(f"planet_obstacle_{row}_appears")
+        self.mode._is_crashing = lambda planet: False
+        # the first planet comes down the row the ship starts in
+        self.advance_time_and_run(2)
         self._fire()
         self.advance_time_and_run(2)
         self.assertPlayerVarEqual(1000, "mfj_score")
-        self.advance_time_and_run(34)
-        self.assertEventNotCalled("mfj_ship_crashed")
-        self.advance_time_and_run(6)
+        self.advance_time_and_run(58)
+        self.assertEqual(30, sum(
+            self._events[f"planet_obstacle_{row}_appears"]
+            for row in ROW_ORDER))
+        self.assertEventNotCalled("start_good_game_over")
+        self.advance_time_and_run(3)
         self.assertEventCalled("start_good_game_over")
         self.advance_time_and_run(8)
         self.assertModeNotRunning("monkey_fracas_jr")
@@ -208,7 +213,8 @@ class TestMonkeyFracasJr(FullMachineTestCase):
     def test_crash_cancels_the_rest_of_the_wave(self):
         self._start_video_mode(stop_wave=False)
         self.mock_event("start_good_game_over")
-        self._move_to("a", 4)
+        # stay put: the first planet is in the row the ship starts in
+        self.advance_time_and_run(6)
         self.assertEventCalled("mfj_ship_crashed", 1)
         self.advance_time_and_run(8)
         self.assertModeNotRunning("monkey_fracas_jr")

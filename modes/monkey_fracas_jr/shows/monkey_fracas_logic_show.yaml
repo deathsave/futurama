@@ -1,20 +1,72 @@
 #show_version=6
 ##! show: monkey_fracas_logic_show
 
+#the wave of 30 planets, the same every time. To change the order, change the
+#letters (rows a-g, top to bottom). To change the pace, change the times: each
+#one is how long to wait after the line before it
+#planets 1-10
     - time: "+2s"
-      events:
-          - planet_obstacle_a_appears
-    - time: "+6s"
-      events: planet_obstacle_b_appears
-    - time: "+6s"
-      events: planet_obstacle_c_appears
-    - time: "+6s"
       events: planet_obstacle_d_appears
-    - time: "+6s"
-      events: planet_obstacle_e_appears
-    - time: "+6s"
+    - time: "+2s"
+      events: planet_obstacle_b_appears
+    - time: "+2s"
       events: planet_obstacle_f_appears
-    - time: "+6s"
+    - time: "+2s"
+      events: planet_obstacle_a_appears
+    - time: "+2s"
+      events: planet_obstacle_e_appears
+    - time: "+2s"
       events: planet_obstacle_g_appears
-    - time: "+6s"
+    - time: "+2s"
+      events: planet_obstacle_c_appears
+    - time: "+2s"
+      events: planet_obstacle_e_appears
+    - time: "+2s"
+      events: planet_obstacle_a_appears
+    - time: "+2s"
+      events: planet_obstacle_g_appears
+#planets 11-20
+    - time: "+2s"
+      events: planet_obstacle_d_appears
+    - time: "+2s"
+      events: planet_obstacle_b_appears
+    - time: "+2s"
+      events: planet_obstacle_f_appears
+    - time: "+2s"
+      events: planet_obstacle_c_appears
+    - time: "+2s"
+      events: planet_obstacle_g_appears
+    - time: "+2s"
+      events: planet_obstacle_a_appears
+    - time: "+2s"
+      events: planet_obstacle_d_appears
+    - time: "+2s"
+      events: planet_obstacle_f_appears
+    - time: "+2s"
+      events: planet_obstacle_b_appears
+    - time: "+2s"
+      events: planet_obstacle_e_appears
+#planets 21-30
+    - time: "+2s"
+      events: planet_obstacle_c_appears
+    - time: "+2s"
+      events: planet_obstacle_f_appears
+    - time: "+2s"
+      events: planet_obstacle_d_appears
+    - time: "+2s"
+      events: planet_obstacle_g_appears
+    - time: "+2s"
+      events: planet_obstacle_b_appears
+    - time: "+2s"
+      events: planet_obstacle_e_appears
+    - time: "+2s"
+      events: planet_obstacle_a_appears
+    - time: "+2s"
+      events: planet_obstacle_d_appears
+    - time: "+2s"
+      events: planet_obstacle_f_appears
+    - time: "+2s"
+      events: planet_obstacle_c_appears
+#survived the whole wave. The wait is 4s so the last planet can finish crossing
+    - time: "+4s"
       events: start_good_game_over

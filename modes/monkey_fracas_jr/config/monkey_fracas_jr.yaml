@@ -63,9 +63,6 @@ slides:
             - type: image
               image: monkey_fracas_title_bg
               z: 1
-            - type: image
-              image: video_mode_sectors_overlay
-              z: 4
     monkey_fracas_jr_2nd_screen:
         widgets:
             - type: image
