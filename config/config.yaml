@@ -814,16 +814,21 @@ show_player:
             priority: 500
             speed: 2
 
+#nothing the player can fire should ever be live in attract mode, so all of the
+#autofire coils and flippers have mode_attract_started in their disable_events
 autofire_coils:
     ac_slingshot_left:
         coil: c_sling_left
         switch: s_left_sling
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
     ac_slingshot_right:
         coil: c_sling_right
         switch: s_right_sling
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
     ac_pop_bumper:
         coil: c_pop_bumper
         switch: s_pop_bumper
+        disable_events: ball_will_end, service_mode_entered, mode_attract_started
 
 playfields:
     playfield:
@@ -836,18 +841,18 @@ flippers:
         hold_coil: c_flipper_left_hold
         activation_switch: s_left_flipper
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
     right_flipper:
         main_coil: c_flipper_right_main
         hold_coil: c_flipper_right_hold
         activation_switch: s_right_flipper
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
     hypnotoad_magnet_flipper:
         main_coil: c_magnet
         activation_switch: s_mag_button
         enable_events: ball_started, mode_monkey_fracas_jr_stopped
-        disable_events: ball_ending, mode_monkey_fracas_jr_started
+        disable_events: ball_ending, mode_monkey_fracas_jr_started, mode_attract_started
 
 kivy_config:
     kivy:
