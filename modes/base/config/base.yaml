@@ -471,11 +471,14 @@ show_player:
     ball_save_ball_start_ball_save_saving_ball:
         ball_save_indicator_show:
             loops: 0
-    s_mag_button_active:
+#the magnet button moves the ship in monkey fracas jr, so no hypnotoad there
+    s_mag_button_active{not mode.monkey_fracas_jr.active}:
         hypnotoad_light_pulse_show:
             loops: -1
             events_when_stopped: remove_hypnotoad_slide
     s_mag_button_inactive:
+        hypnotoad_light_pulse_show: stop
+    mode_monkey_fracas_jr_started:
         hypnotoad_light_pulse_show: stop
     timer_ship_spinning_timer_started:
         pe_platter_rotary_show:

@@ -155,6 +155,27 @@ class TestMonkeyFracasJr(FullMachineTestCase):
         self._restart_video_mode()
         self.assertEqual(1, len(self._images("your_ship")))
 
+    def _playfield_slide(self):
+        return self.mc.targets["display2"].current_slide_name
+
+    def test_magnet_button_does_not_play_hypnotoad(self):
+        self._start_video_mode()
+        self.hit_switch_and_run("s_mag_button", .5)
+        self.assertEqual("e", self.mode._row)
+        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+        self.release_switch_and_run("s_mag_button", .5)
+        # it comes back when the mode is over
+        self.post_event("end_video_mode")
+        self.advance_time_and_run(1)
+        self.hit_switch_and_run("s_mag_button", .5)
+        self.assertEqual("hypnotoad_slide", self._playfield_slide())
+        # starting the mode with the button held down stops the clip
+        self.post_event("start_video_mode")
+        self.advance_time_and_run(1)
+        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+        self.release_switch_and_run("s_mag_button", .5)
+        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+
     def test_dodging_at_the_last_moment(self):
         self._start_video_mode()
         self.post_event("planet_obstacle_d_appears")
