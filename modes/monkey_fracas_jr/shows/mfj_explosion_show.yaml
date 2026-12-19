@@ -1,0 +1,19 @@
+#show_version=6
+##! show: mfj_explosion_show
+
+#draws one explosion. code/monkey_fracas_jr.py plays this show, and fills in
+#which explosion it is and the point of impact. How it looks is set by
+#mfj_planet_explosion and mfj_ship_explosion in config/monkey_fracas_jr.yaml
+    - time: 0
+      widgets:
+          (explosion):
+              action: add
+              slide: monkey_fracas_jr_slide
+              widget_settings:
+                  x: (x)
+                  y: (y)
+    - time: "+650ms"
+      widgets:
+          (explosion):
+              action: remove
+              slide: monkey_fracas_jr_slide

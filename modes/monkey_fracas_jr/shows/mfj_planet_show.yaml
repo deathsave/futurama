@@ -1,0 +1,11 @@
+#show_version=6
+##! show: mfj_planet_show
+
+#draws one planet. code/monkey_fracas_jr.py plays this show when a planet appears
+#and stops it (which removes the planet) when it is shot or leaves the screen
+    - time: 0
+      duration: -1
+      widgets:
+          (planet):
+              action: add
+              slide: monkey_fracas_jr_slide
