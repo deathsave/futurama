@@ -39,6 +39,7 @@ random_event_player:
             #- whatif_777_points
             #- whatif_1000_points
             - whatif_10k_points
+            - whatif_monkey_fracas_jr #video mode, started by whatif_monkey_fracas_jr_show
             #- whatif_50k_points
             - whatif_suicide_booth #award with event_player
             #- whatif_zoidberg_ball_save #award with event_player
@@ -54,6 +55,11 @@ random_event_player:
             #- whatif_3_ramp_multiplier
             #- whatif_5_ramp_multiplier
 
+
+event_player:
+#the ball stays held in the VUK until the video mode is over, because
+#whatif_show_over is what releases it and ends this mode
+    mode_monkey_fracas_jr_stopped: whatif_show_over
 
 show_player:
     mode_whatif_started:
@@ -134,6 +140,10 @@ show_player:
         whatif_10k_points_show:
             loops: 0
             events_when_stopped: whatif_show_over
+#no whatif_show_over here, event_player posts it when the video mode is over
+    whatif_monkey_fracas_jr:
+        whatif_monkey_fracas_jr_show:
+            loops: 0
 
 
 
@@ -480,6 +490,20 @@ slides:
               x: center
               anchor_y: bottom
               color: white
+    whatif_monkey_fracas_jr_slide:
+        widgets:
+            - type: rectangle
+              width: 1920
+              height: 1080
+              color: black
+            - type: text
+              font_size: 80
+              text: "AWARD: MONKEY FRACAS JR."
+              z: 2
+              y: bottom+70
+              x: center
+              anchor_y: bottom
+              color: white
 
 shows:
     whatif_1_dark_matter_show:
@@ -609,3 +633,12 @@ shows:
           slides:
               whatif_10k_points_slide:
                   target: display1
+    whatif_monkey_fracas_jr_show:
+        - duration: 5s
+          sounds:
+              blank_voice_track: play
+          slides:
+              whatif_monkey_fracas_jr_slide:
+                  target: display1
+        - duration: 1s
+          events: start_video_mode

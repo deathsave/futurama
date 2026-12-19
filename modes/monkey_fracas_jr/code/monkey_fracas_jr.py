@@ -97,6 +97,8 @@ class MonkeyFracasJr(Mode):
 
     def mode_stop(self, **kwargs):
         self._stop_playing()
+        # what the player earned here goes on their main score
+        self.player.score += self.player.mfj_score
 
     # ---- starting and stopping ----
 
