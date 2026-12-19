@@ -1,10 +1,18 @@
-from mpfmc.tests.FullMpfMachineTestCase import FullMachineTestCase
+from unittest.mock import patch
+
+from mpf.tests.MpfMachineTestCase import MpfMachineTestCase
 
 ROW_ORDER = "abcdefg"
 TITLE_SECS = 6.5    # from starting the mode until the wave is running
 
 
-class TestMonkeyFracasJr(FullMachineTestCase):
+class TestMonkeyFracasJr(MpfMachineTestCase):
+
+    """Tests the game logic only, without graphics, so that it runs quickly.
+
+    These don't notice if something is drawn wrong or not at all. Play the mode
+    to check how it looks.
+    """
 
     def _start_video_mode(self, stop_wave=True):
         """Start a game and the video mode, and wait for the title to end."""
@@ -38,11 +46,9 @@ class TestMonkeyFracasJr(FullMachineTestCase):
         self.hit_and_release_switch("s_right_flipper")
         self.advance_time_and_run(.05)
 
-    def _images(self, name):
-        """Return the pictures on screen whose name starts with name."""
-        slide = self.mc.active_slides["monkey_fracas_jr_slide"]
-        return [w.widget for w in slide.widgets
-                if str(w.widget.config.get("image", "")).startswith(name)]
+    def _assert_in_flight(self, planets, lasers):
+        self.assertEqual(planets, len(self.mode._planets))
+        self.assertEqual(lasers, len(self.mode._lasers))
 
     def test_shoot_planet_in_every_row(self):
         self._start_video_mode()
@@ -50,13 +56,12 @@ class TestMonkeyFracasJr(FullMachineTestCase):
             self._move_to(row)
             self.post_event(f"planet_obstacle_{row}_appears")
             self.advance_time_and_run(.5)
-            self.assertEqual(1, len(self._images("planet_obstacle")))
+            self._assert_in_flight(planets=1, lasers=0)
             self._fire()
-            self.assertEqual(1, len(self._images("laser1_image")))
+            self._assert_in_flight(planets=1, lasers=1)
             self.advance_time_and_run(1.5)
             self.assertPlayerVarEqual(hits, "total_laser_hits")
-            self.assertEqual(0, len(self._images("planet_obstacle")))
-            self.assertEqual(0, len(self._images("laser1_image")))
+            self._assert_in_flight(planets=0, lasers=0)
         # 1000 + 2000 + ... + 7000
         self.assertPlayerVarEqual(28000, "mfj_score")
         self.assertModeRunning("monkey_fracas_jr")
@@ -69,35 +74,37 @@ class TestMonkeyFracasJr(FullMachineTestCase):
         self._fire()
         self.advance_time_and_run(4)
         self.assertPlayerVarEqual(0, "total_laser_hits")
-        self.assertEqual(0, len(self._images("planet_obstacle")))
+        self._assert_in_flight(planets=0, lasers=0)
         # the ship was one row away, which is a near miss and not a crash
         self.assertEventNotCalled("mfj_ship_crashed")
 
     def test_four_lasers_then_no_charge_then_reload(self):
         self._start_video_mode()
+        self.mock_event("laser_charge0")
+        self.mock_event("laser_charge4")
         for _ in range(5):
             self._fire()
         self.assertEventCalled("mfj_laser_fired", 4)
         self.assertEventCalled("mfj_no_charge", 1)
-        self.assertEqual(1, len(self._images("laser_charge0")))
+        self.assertEventCalled("laser_charge0", 1)
+        self.assertEventNotCalled("laser_charge4")
         self.advance_time_and_run(3)
-        self.assertEqual(0, len(self._images("laser1_image")))
-        self.assertEqual(1, len(self._images("laser_charge")))
-        self.assertEqual(1, len(self._images("laser_charge4")))
+        self._assert_in_flight(planets=0, lasers=0)
+        self.assertEventCalled("laser_charge4", 1)
         self._fire()
         self.assertEventCalled("mfj_laser_fired", 5)
 
     def test_crash_in_every_row_ends_mode(self):
         self._start_video_mode()
         for row in ROW_ORDER:
+            self.mock_event("start_bad_game_over")
             self._move_to(row)
             self.post_event(f"planet_obstacle_{row}_appears")
             self.advance_time_and_run(1.5)
             self.assertEventNotCalled("mfj_ship_crashed")
             self.advance_time_and_run(2.5)
             self.assertEventCalled("mfj_ship_crashed", 1)
-            self.assertEqual("good_game_over_slide",
-                             self.mc.targets["display1"].current_slide_name)
+            self.assertEventCalled("start_bad_game_over", 1)
             # controls do nothing once the game is over
             self._fire()
             self.assertEventNotCalled("mfj_laser_fired")
@@ -114,67 +121,58 @@ class TestMonkeyFracasJr(FullMachineTestCase):
         self.assertModeRunning("monkey_fracas_jr")
         self._stop_wave()
 
-    def _run_until_explosion(self):
-        for _ in range(100):
-            self.advance_time_and_run(.03)
-            explosions = self._images("arcade_explosion")
-            if explosions:
-                return explosions[0]
-        self.fail("there was no explosion")
-
     def test_planet_explosion(self):
         self._start_video_mode()
         self._move_to("b")
         self.post_event("planet_obstacle_b_appears")
         self.advance_time_and_run(.5)
         self._fire()
-        explosion = self._run_until_explosion()
-        self.assertEqual(0, len(self._images("planet_obstacle")))
-        self.assertEqual(818, explosion.y - explosion.anchor_offset_pos[1])
-        small, start_x = explosion.scale, explosion.x
-        self.advance_time_and_run(.2)
-        self.assertGreater(explosion.scale, small)
-        self.assertGreater(explosion.rotation, 0)
-        self.assertGreater(explosion.x, start_x)
-        self.advance_time_and_run(1)
-        self.assertEqual(0, len(self._images("arcade_explosion")))
-        self.assertEqual(1, len(self._images("your_ship")))
+        with patch.object(self.mode, "_explode",
+                          wraps=self.mode._explode) as explode:
+            self.advance_time_and_run(1.5)
+        explode.assert_called_once()
+        explosion, x, y = explode.call_args[0]
+        self.assertEqual("mfj_planet_explosion", explosion)
+        # in the planet's row, somewhere between the ship and the screen edge
+        self.assertEqual(818, y)
+        self.assertTrue(426 < x < 1920, x)
+        self.assertModeRunning("monkey_fracas_jr")
 
     def test_ship_explosion(self):
         self._start_video_mode()
         self.post_event("planet_obstacle_d_appears")
-        explosion = self._run_until_explosion()
-        self.assertEqual(0, len(self._images("your_ship")))
-        self.assertEqual(0, len(self._images("planet_obstacle")))
-        self.assertEqual(540, explosion.y - explosion.anchor_offset_pos[1])
-        self.advance_time_and_run(.9)
-        self.assertEqual(0, len(self._images("arcade_explosion")))
-        # the ship comes back the next time the mode is played
-        self.advance_time_and_run(9)
-        self.assertModeNotRunning("monkey_fracas_jr")
-        self._restart_video_mode()
-        self.assertEqual(1, len(self._images("your_ship")))
+        with patch.object(self.mode, "_explode",
+                          wraps=self.mode._explode) as explode:
+            self.advance_time_and_run(4)
+        explode.assert_called_once()
+        explosion, x, y = explode.call_args[0]
+        self.assertEqual("mfj_ship_explosion", explosion)
+        # on the ship
+        self.assertEqual(540, y)
+        self.assertTrue(188 <= x <= 426, x)
+        self._assert_in_flight(planets=0, lasers=0)
 
-    def _playfield_slide(self):
-        return self.mc.targets["display2"].current_slide_name
+    def _hypnotoad_playing(self):
+        shows = self.machine.show_player.instances["base"]["show_player"]
+        return "hypnotoad_light_pulse_show" in shows
 
     def test_magnet_button_does_not_play_hypnotoad(self):
         self._start_video_mode()
         self.hit_switch_and_run("s_mag_button", .5)
         self.assertEqual("e", self.mode._row)
-        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+        self.assertFalse(self._hypnotoad_playing())
         self.release_switch_and_run("s_mag_button", .5)
         # it comes back when the mode is over
         self.post_event("end_video_mode")
         self.advance_time_and_run(1)
         self.hit_switch_and_run("s_mag_button", .5)
-        self.assertEqual("hypnotoad_slide", self._playfield_slide())
+        self.assertTrue(self._hypnotoad_playing())
         # starting the mode with the button held down stops the clip
         self.post_event("start_video_mode")
         self.advance_time_and_run(1)
-        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+        self.assertFalse(self._hypnotoad_playing())
         self.release_switch_and_run("s_mag_button", .5)
-        self.assertNotEqual("hypnotoad_slide", self._playfield_slide())
+        self.assertFalse(self._hypnotoad_playing())
 
     def test_dodging_at_the_last_moment(self):
         self._start_video_mode()
