@@ -5,6 +5,34 @@ mode:
     events_when_started: reset_drop_targets_with_show
 
 state_machines:
+#secret way to start cryolab delivery: on ball 1, hold the left flipper for 3
+#seconds before plunging. The mode starts when the ball leaves the shooter lane
+    cryolab_secret_state:
+        starting_state: waiting
+        persist_state: false
+        states:
+            waiting:
+                label: Start state
+            listening:
+                label: Ball 1 has not been plunged yet
+            armed:
+                events_when_started: cryolab_secret_armed
+            launched:
+                events_when_started: start_cryolab_delivery
+        transitions:
+            - source: waiting
+              target: listening
+              events: mode_base_started{ball==1 and is_extra_ball==False}
+            - source: listening
+              target: armed
+              events: cryolab_secret_flipper_held
+            - source: listening
+              target: waiting
+              events: s_shooter_lane_inactive
+            - source: armed
+              target: launched
+              events: s_shooter_lane_inactive
+
     normal_skillshots_state_machine:
         starting_state: waiting
         persist_state: true
@@ -19,7 +47,11 @@ state_machines:
         transitions:
             - source: waiting
               target: skillshots_enabled
-              events: mode_base_started{ball!=1}
+              events: mode_base_started
+#cryolab has its own skillshot
+            - source: skillshots_enabled
+              target: waiting
+              events: cryolab_secret_armed
             - source: skillshots_enabled
               target: skillshots_active
               events: s_shooter_lane_inactive
@@ -926,6 +958,10 @@ sound_player:
             action: play
 
 timed_switches:
+    cryolab_secret_flipper_hold:
+        switches: s_left_flipper
+        time: 3s
+        events_when_active: cryolab_secret_flipper_held
     button_hold_game_over:
         switches: s_start
         time: 5s
@@ -1097,7 +1133,7 @@ shots:
         disable_events: mode_moon_delivery_started, delivery_started, timer_leela_shot_debounce_started
     slurm_caps_total_shot:
         switches: s_cap1, s_cap2, s_cap3, s_cap4
-        enable_events: mode_cryolab_delivery_stopped
+        enable_events: mode_base_started, mode_cryolab_delivery_stopped
         disable_events: mode_cryolab_delivery_started
     mom_shot:
         switch: s_r_orbit

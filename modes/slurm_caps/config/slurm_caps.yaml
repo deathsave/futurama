@@ -2,7 +2,7 @@
 ##! mode: slurm_caps
 
 mode:
-    start_events: delivery_ended, ball_started{ball!=1}
+    start_events: delivery_ended, ball_started
     stop_events: ball_ending, delivery_started
     priority: 101
     events_when_started: check_slurm_factory_ready
