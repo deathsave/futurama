@@ -1,8 +1,12 @@
 #config_version=6
 ##! mode: cryolab_delivery
 
+#this is a secret mode. base mode posts start_cryolab_delivery when the player
+#holds the left flipper for 3 seconds before plunging ball 1
+#(see cryolab_secret_state in base.yaml)
+
 mode:
-    start_events: ball_started{ball==1 and is_extra_ball==False}
+    start_events: start_cryolab_delivery
     stop_events: stop_cryolab_delivery_mode, ball_ending
     events_when_stopped: delivery_ended
     priority: 200
@@ -13,7 +17,7 @@ state_machines:
         states:
             start:
                 events_when_started: waiting_to_start_cryolab
-#ball launch
+#the ball has already been launched when this mode starts
             panuccis:
                 events_when_started: pizza_going_out
 #enables nibbler_skillshot and ride_the_bike_shot
@@ -33,7 +37,7 @@ state_machines:
         transitions:
             - source: start
               target: panuccis
-              events: s_shooter_lane_inactive
+              events: mode_cryolab_delivery_started
             - source: panuccis
               target: ride_bike
               events: ride_the_bike_shot_hit
@@ -210,7 +214,7 @@ shots:
     nibbler_skillshot:
         switch: s_VUK
         enable_events: pizza_going_out
-        disable_events: timer_nibbler_skillshot_timer_complete
+        disable_events: timer_nibbler_skillshot_timer_complete, ride_the_bike_shot_hit
     cryolab_slingshot_shot:
         switches: s_left_sling, s_right_sling
         enable_events: pizza_going_out
@@ -219,22 +223,6 @@ shots:
         hit_events: flipper_cradle
         enable_events: fry_frozen, nibbler_skillshot_hit
         disable_events: skip_the_ending_fake_shot_hit
-
-timed_switches:
-    left_flipper_hold_cryo:
-        switches: s_left_flipper
-        time: 2s
-        events_when_active: left_flipper_held
-        events_when_released: left_flipper_released
-
-sequences:
-    skip_cryolab_sequence:
-        enable_events: mode_cryolab_delivery_started
-        events:
-            - left_flipper_held
-            - s_shooter_lane_inactive
-        restart_events: left_flipper_released
-        events_when_complete: stop_cryolab_delivery_mode
 
 timers:
     nibbler_skillshot_timer:

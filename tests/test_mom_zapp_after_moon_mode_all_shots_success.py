@@ -30,7 +30,10 @@ class TestMomZappAfterMoonModeAllShotsSuccess(FullMachineTestCase):
     def _start_game(self):
         self.hit_and_release_switch("s_start")
         self.advance_time_and_run(1)
+        # hold the left flipper before plunging to start cryolab delivery
+        self.hit_switch_and_run("s_left_flipper", 4)
         self.hit_and_release_switch("s_shooter_lane")
+        self.release_switch_and_run("s_left_flipper", 0)
         self.advance_time_and_run(1)
         self.hit_and_release_switch("s_cap1")
         self.advance_time_and_run(1)

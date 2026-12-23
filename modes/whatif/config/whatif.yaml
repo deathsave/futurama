@@ -34,7 +34,8 @@ random_event_player:
             - whatif_5_fry_xp
             - whatif_5_bender_xp
             - whatif_5_leela_xp
-            - whatif_full_tank #doesn't seem to work yet
+#only picked if the tank isn't already full, since that would award nothing
+            - whatif_full_tank{current_player.state_machine_fuel_gauge_state!="full"}
             - whatif_crew_multiplier
             #- whatif_777_points
             #- whatif_1000_points
@@ -44,7 +45,8 @@ random_event_player:
             - whatif_suicide_booth #award with event_player
             #- whatif_zoidberg_ball_save #award with event_player
             #- whatif_15s_ball_save #award with event_player
-            - whatif_extra_ball #doesn't seem to work yet
+#awarded by extra_balls in base.yaml, once per game per player
+            - whatif_extra_ball{current_player.extra_ball_whatif_extra_ball_num_awarded==0}
             #- whatif_1x_bonus_multiplier
             #- whatif_2x_bonus_multiplier
             #- whatif_3x_bonus_multiplier

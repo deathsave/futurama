@@ -122,11 +122,11 @@ widgets:
         - type: image
           image: arcade_explosion
           z: 8
-          scale: 0.3
+          scale: 0.075
           animations:
               add_to_slide:
                   - property: scale
-                    value: 4
+                    value: 1
                     duration: 350ms
                   - property: rotation
                     value: 50
@@ -145,11 +145,11 @@ widgets:
         - type: image
           image: arcade_explosion
           z: 8
-          scale: 0.3
+          scale: 0.075
           animations:
               add_to_slide:
                   - property: scale
-                    value: 4
+                    value: 1
                     duration: 350ms
                   - property: rotation
                     value: 50
