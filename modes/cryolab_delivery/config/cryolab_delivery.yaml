@@ -214,7 +214,7 @@ shots:
     nibbler_skillshot:
         switch: s_VUK
         enable_events: pizza_going_out
-        disable_events: timer_nibbler_skillshot_timer_complete
+        disable_events: timer_nibbler_skillshot_timer_complete, ride_the_bike_shot_hit
     cryolab_slingshot_shot:
         switches: s_left_sling, s_right_sling
         enable_events: pizza_going_out
