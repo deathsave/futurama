@@ -44,7 +44,8 @@ random_event_player:
             - whatif_suicide_booth #award with event_player
             #- whatif_zoidberg_ball_save #award with event_player
             #- whatif_15s_ball_save #award with event_player
-            - whatif_extra_ball #doesn't seem to work yet
+#awarded by extra_balls in base.yaml, once per game per player
+            - whatif_extra_ball{current_player.extra_ball_whatif_extra_ball_num_awarded==0}
             #- whatif_1x_bonus_multiplier
             #- whatif_2x_bonus_multiplier
             #- whatif_3x_bonus_multiplier

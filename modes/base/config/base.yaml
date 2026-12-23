@@ -192,6 +192,11 @@ extra_balls:
     professor_extra_ball:
         award_events: award_professor_extra_ball
         max_per_game: 2
+#this is here instead of in whatif.yaml with the other base mode extra ball
+#each player can only win it once per game, and after that what if won't pick it
+    whatif_extra_ball:
+        award_events: whatif_extra_ball
+        max_per_game: 1
 
 
 shows:
