@@ -4,4 +4,4 @@
     - duration: 11s
       events: waiting_for_whatif_to_end
     - duration: 2s
-      events: slurm_caps_hit 
+      events: whatif_slurm_cap_awarded, slurm_caps_hit

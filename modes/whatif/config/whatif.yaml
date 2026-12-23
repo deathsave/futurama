@@ -34,7 +34,8 @@ random_event_player:
             - whatif_5_fry_xp
             - whatif_5_bender_xp
             - whatif_5_leela_xp
-            - whatif_full_tank #doesn't seem to work yet
+#only picked if the tank isn't already full, since that would award nothing
+            - whatif_full_tank{current_player.state_machine_fuel_gauge_state!="full"}
             - whatif_crew_multiplier
             #- whatif_777_points
             #- whatif_1000_points

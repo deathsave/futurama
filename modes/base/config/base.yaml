@@ -743,6 +743,10 @@ variable_player:
         score: machine.ramp_points * current_player.ramp_multiplier * current_player.fry_multiplier * (current_player.leela_multiplier) * (current_player.bender_multiplier) * current_player.PF_multiplier
     slurm_caps_total_shot_hit:
         slurm_caps_total: 1
+#caps won in what if count toward the end of ball bonus too. This is posted once
+#per cap by the whatif_award_relay_(1, 3 or 5)_slurm_cap(s)_show
+    whatif_slurm_cap_awarded:
+        slurm_caps_total: 1
     base_slingshot_shot_hit:
         score: 25 * current_player.hermes_multiplier * current_player.amy_multiplier * current_player.PF_multiplier
     mom_shot_hit:
@@ -1078,6 +1082,12 @@ timers:
               event: set_PF_multiplier_3
             - action: restart
               event: set_PF_multiplier_5
+#5x is the max, so another +1 adds a full turn of the timer instead
+#(>= because slurm factory can add 1 on top). Keep this one last in the list,
+#mpf passes its value on to any restart that comes after it
+            - action: add
+              event: advance_PF_multiplier{current_player.PF_multiplier>=5}
+              value: 23 + (current_player.amy_level * 7)
     whatif_enabler_timer:
         start_value: 10 + (current_player.deliveries_completed * 5)
         end_value: 0
